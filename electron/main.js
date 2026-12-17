@@ -1,5 +1,6 @@
 const { app, BrowserWindow, ipcMain } = require('electron');
 const { spawn } = require('node:child_process');
+const fs = require('node:fs');
 const readline = require('node:readline');
 const path = require('node:path');
 
@@ -9,10 +10,16 @@ const pending = new Map();
 
 function startPython() {
   const root = path.join(__dirname, '..');
-  const venvPython = path.join(root, '.venv', 'Scripts', 'python.exe');
-  const executable = process.env.PYTHON || (require('node:fs').existsSync(venvPython) ? venvPython : 'py');
-  const args = executable === 'py' ? ['-3', path.join(root, 'src', 'task-organizer', 'main.py')] : [path.join(root, 'src', 'task-organizer', 'main.py')];
-  pythonProcess = spawn(executable, args, { cwd: root, stdio: ['pipe', 'pipe', 'pipe'], windowsHide: true });
+  const script = path.join(root, 'src', 'task-organizer', 'main.py');
+  const windows = process.platform === 'win32';
+  const venvPython = path.join(root, '.venv', windows ? 'Scripts' : 'bin', windows ? 'python.exe' : 'python');
+  const executable = process.env.PYTHON || (fs.existsSync(venvPython) ? venvPython : (windows ? 'py' : 'python3'));
+  const args = executable === 'py' ? ['-3', script] : [script];
+  pythonProcess = spawn(executable, args, {
+    cwd: root,
+    stdio: ['pipe', 'pipe', 'pipe'],
+    windowsHide: true
+  });
 
   const lines = readline.createInterface({ input: pythonProcess.stdout });
   lines.on('line', line => {
@@ -26,24 +33,37 @@ function startPython() {
   });
   pythonProcess.stderr.on('data', data => console.error(`[Python] ${data}`));
   pythonProcess.on('error', error => {
+    console.error(`[Python] Could not start ${executable}: ${error.message}`);
     for (const request of pending.values()) request.reject(error);
     pending.clear();
   });
   pythonProcess.on('exit', code => {
+    console.error(`[Python] Service exited with code ${code}.`);
     const error = new Error(`El proceso Python terminó (código ${code}).`);
     for (const request of pending.values()) request.reject(error);
     pending.clear();
+    pythonProcess = null;
   });
 }
 
 function callPython(action, payload = {}) {
-  if (!pythonProcess || pythonProcess.killed) return Promise.reject(new Error('El servicio Python no está disponible.'));
+  if (!pythonProcess || pythonProcess.killed || pythonProcess.stdin.destroyed) {
+    return Promise.reject(new Error('El servicio Python no está disponible. Revisa que Python 3 esté instalado y accesible desde PATH.'));
+  }
   const id = ++requestId;
   return new Promise((resolve, reject) => {
     pending.set(id, { resolve, reject });
-    pythonProcess.stdin.write(`${JSON.stringify({ id, action, ...payload })}\n`, error => {
-      if (error) { pending.delete(id); reject(error); }
-    });
+    try {
+      pythonProcess.stdin.write(`${JSON.stringify({ id, action, ...payload })}\n`, error => {
+        if (error) {
+          pending.delete(id);
+          reject(new Error(`No se pudo enviar la solicitud a Python: ${error.message}`));
+        }
+      });
+    } catch (error) {
+      pending.delete(id);
+      reject(new Error(`No se pudo enviar la solicitud a Python: ${error.message}`));
+    }
   });
 }
 
