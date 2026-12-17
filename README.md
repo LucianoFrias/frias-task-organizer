@@ -53,6 +53,12 @@ sudo apt update
 sudo apt install git nodejs npm python3
 ```
 
+For Fedora:
+
+```bash
+sudo dnf install git nodejs npm python3
+```
+
 Check that the commands are available:
 
 ```bash
