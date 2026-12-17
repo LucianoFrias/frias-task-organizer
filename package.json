@@ -1,0 +1,16 @@
+{
+  "name": "frias-task-organizer",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Organizador de tareas de escritorio",
+  "main": "electron/main.js",
+  "scripts": {
+    "start": "electron ."
+  },
+  "devDependencies": {
+    "electron": "^45.8.1"
+  },
+  "allowScripts": {
+    "electron@35.7.5": true
+  }
+}
