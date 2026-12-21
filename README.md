@@ -78,7 +78,7 @@ npm start
 
 Electron needs a graphical desktop session. Some minimal Linux installations may also need desktop libraries used by Electron; install any packages named in Electron's missing-library error using your distribution's package manager. If the Python command on your system is `python` instead of `python3`, set `PYTHON=python` before starting the app.
 
-If npm reports that Electron's install script was blocked, approve and rebuild Electron:
+If npm reports that Electron's install script was blocked, approve and rebuild Electron (PowerShell):
 
 ```powershell
 npm install-scripts approve electron

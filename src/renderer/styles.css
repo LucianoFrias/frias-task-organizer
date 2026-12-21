@@ -68,10 +68,12 @@ h1 {
 
 .task-form {
 	display: flex;
+	flex-wrap: wrap;
 	gap: 10px;
 }
 
-input {
+input,
+textarea {
 	width: 100%;
 	min-width: 0;
 	padding: 12px 14px;
@@ -83,9 +85,21 @@ input {
 	outline: none;
 }
 
-input:focus {
+input:focus,
+textarea:focus {
 	border-color: #7890f4;
 	box-shadow: 0 0 0 3px #4568e81a;
+}
+
+textarea {
+	resize: none;
+}
+
+.task-form #task-title,
+.task-form #task-description {
+	flex: 0 0 100%;
+	height: calc(1.4em + 26px);
+	line-height: 1.4;
 }
 
 .button {
@@ -115,6 +129,29 @@ input:focus {
 .button-delete {
 	background: #fff0ef;
 	color: #bd4338;
+}
+
+.task-toolbar {
+	display: flex;
+	justify-content: space-between;
+	width: 100%;
+}
+
+.icon-button {
+	display: grid;
+	place-items: center;
+	width: 42px;
+	height: 42px;
+	padding: 0;
+}
+
+.delete-all-button:hover {
+	background: #ffe0dd;
+}
+
+.icon-button:focus-visible {
+	outline: 2px solid #4568e8;
+	outline-offset: 2px;
 }
 
 .status {
@@ -149,6 +186,14 @@ input:focus {
 	accent-color: #4568e8;
 }
 
+.task-content {
+	display: flex;
+    flex-direction: column;
+    flex: 1;
+    min-width: 0;
+    gap: 4px;
+}
+
 .task-title {
 	flex: 1;
 	overflow-wrap: anywhere;
@@ -158,6 +203,13 @@ input:focus {
 .task-row.is-done .task-title {
 	color: #9299a6;
 	text-decoration: line-through;
+}
+
+.task-content .task-description {
+    color: #727b8d;
+    font-size: 13px;
+    line-height: 1.4;
+    overflow-wrap: anywhere;
 }
 
 .task-actions {
@@ -170,6 +222,39 @@ input:focus {
 	font-size: 13px;
 }
 
+.task-actions .icon-button {
+	width: 36px;
+	height: 36px;
+	padding: 0;
+	transition: background-color 150ms ease, color 150ms ease, transform 150ms ease;
+}
+
+.task-actions .icon-button.button-muted:hover {
+	background: #dce4ff;
+	color: #3454ce;
+	transform: translateY(-2px);
+}
+
+.task-actions .icon-button.button-delete:hover {
+	background: #ffd9d5;
+	color: #a52e25;
+	transform: translateY(-2px);
+}
+
+.task-actions .icon-button:focus-visible {
+	outline: 2px solid currentColor;
+	outline-offset: 2px;
+}
+
+.task-actions .button-cancel {
+	transition: background-color 150ms ease, color 150ms ease;
+}
+
+.task-actions .button-cancel:hover {
+	background: #e0e4ed;
+	color: #202638;
+}
+
 .empty-state {
 	padding: 34px 12px;
 	text-align: center;
@@ -178,6 +263,20 @@ input:focus {
 
 .edit-input {
 	flex: 1;
+}
+
+.task-edit-fields {
+	display: flex;
+	flex: 1;
+	min-width: 0;
+	flex-direction: column;
+	gap: 6px;
+}
+
+.task-edit-fields label {
+	color: #596276;
+	font-size: 13px;
+	font-weight: 600;
 }
 
 .visually-hidden {
@@ -205,10 +304,6 @@ footer {
 
 	.page-header {
 		align-items: flex-start;
-		flex-direction: column;
-	}
-
-	.task-form {
 		flex-direction: column;
 	}
 

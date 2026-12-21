@@ -14,11 +14,13 @@ def handle(request):
 
     if action == "add":
         title = request.get("title")
+        description = request.get("description")
         if not isinstance(title, str) or not title.strip() or len(title.strip()) > 180:
             raise ValueError("Escribe una tarea de hasta 180 caracteres.")
         task = {
             "id": max((int(item.get("id", 0)) for item in tasks), default=0) + 1,
             "title": title.strip(),
+            "description": description.strip(),
             "done": False,
         }
         tasks.append(task)
@@ -30,12 +32,19 @@ def handle(request):
         task = next((item for item in tasks if item.get("id") == task_id), None)
         if task is None:
             raise ValueError("No se encontró la tarea.")
+        
         changes = request.get("changes", {})
         if not isinstance(changes, dict):
             raise ValueError("Los cambios enviados no son válidos.")
+        
         title = changes.get("title")
         if isinstance(title, str) and title.strip():
             task["title"] = title.strip()[:180]
+        
+        description = changes.get("description")
+        if isinstance(description, str):
+            task["description"] = description.strip()[:500]
+        
         done = changes.get("done")
         if isinstance(done, bool):
             task["done"] = done

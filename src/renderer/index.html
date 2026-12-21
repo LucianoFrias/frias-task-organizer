@@ -16,10 +16,24 @@
     </header>
     <section class="panel" aria-label="Lista de tareas">
       <form class="task-form" id="task-form">
-        <label class="visually-hidden" for="task-input">Nueva tarea</label>
-        <input id="task-input" maxlength="180" placeholder="¿Qué necesitas hacer?" autocomplete="off" required>
-        <button class="button button-primary" type="submit">Añadir tarea</button>
-        <button class="button button-delete" id="delete-all" type="button">Borrar todas</button>
+        <label class="visually-hidden" for="task-title">Título de la tarea</label>
+        <input id="task-title" maxlength="180" placeholder="Título de la tarea" autocomplete="off" required>
+        <textarea
+          id="task-description"
+          class="task-description"
+          aria-label="Descripción opcional"
+          placeholder="Descripción opcional"
+          maxlength="500"
+        rows="1"
+        ></textarea>
+        <div class="task-toolbar">
+          <button class="button button-primary" type="submit">Añadir tarea</button>
+          <button class="button button-delete icon-button delete-all-button" id="delete-all" type="button" aria-label="Borrar todas las tareas" title="Borrar todas las tareas">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M3 6h18M8 6V4h8v2M6 6l1 14h10l1-14M10 10v6M14 10v6"></path>
+            </svg>
+          </button>
+        </div>
       </form>
       <p class="status" id="status" role="status" aria-live="polite"></p>
       <ul class="task-list" id="task-list"></ul>
