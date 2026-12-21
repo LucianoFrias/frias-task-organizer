@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 # Frias Task Organizer
 
 A desktop app for creating, editing, completing, and deleting tasks. The interface uses Electron, HTML, CSS, and JavaScript. Python handles task operations and stores data locally in `tasks.json`.
@@ -104,3 +105,7 @@ setup.ps1                  Windows prerequisite and dependency setup
 - `run.ps1` launches the app after Electron and Python are installed.
 - `setup.ps1` installs project dependencies; it does not package the app into an installer.
 - `run.ps1` and `setup.ps1` are Windows-specific. On other platforms, install Node.js and Python manually, install npm dependencies, and run `npm start`.
+=======
+# frias-task-organizer
+Frias Task Organizer
+>>>>>>> b2419525977ec443e48de81fc9d7708b2ce1d58c
