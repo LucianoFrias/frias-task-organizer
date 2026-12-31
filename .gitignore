@@ -30,6 +30,7 @@ pnpm-debug.log*
 
 # Local application data
 tasks.json
+organizations.json
 tareas.json
 notas.json
 

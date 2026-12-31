@@ -68,10 +68,14 @@ function callPython(action, payload = {}) {
 }
 
 ipcMain.handle('tasks:list', () => callPython('list'));
-ipcMain.handle('tasks:add', (_event, title, description) => callPython('add', { title, description }));
+ipcMain.handle('tasks:add', (_event, title, description, organization) => callPython('add', { title, description, organization }));
 ipcMain.handle('tasks:update', (_event, id, changes) => callPython('update', { taskId: id, changes }));
+ipcMain.handle('tasks:reorder', (_event, taskIds, organization) => callPython('reorder', { taskIds, organization }));
 ipcMain.handle('tasks:delete', (_event, id) => callPython('delete', { taskId: id }));
 ipcMain.handle('tasks:delete_all', (_event) => callPython('delete_all'));
+ipcMain.handle('organizations:list', () => callPython('list_organizations'));
+ipcMain.handle('organizations:add', (_event, name, color) => callPython('add_organization', { name, color }));
+ipcMain.handle('organizations:delete', (_event, name) => callPython('delete_organization', { name }));
 
 function createWindow() {
   const window = new BrowserWindow({

@@ -2,14 +2,14 @@
 import json
 import sys
 
-from services import handle
+from services import handle_request
 
 
 def main():
     for line in sys.stdin:
         try:
             request = json.loads(line)
-            result = handle(request)
+            result = handle_request(request)
             response = {"id": request.get("id"), "result": result}
         except Exception as error:
             response = {"id": request.get("id") if "request" in locals() else None, "error": str(error)}

@@ -14,6 +14,9 @@
       <div><p class="eyebrow">ORGANIZADOR PERSONAL</p><h1>Mis tareas</h1><p class="subtitle">Organiza lo que tienes pendiente.</p></div>
       <span class="task-count" id="count">0 pendientes</span>
     </header>
+    <section class="organizations" aria-label="Organizaciones">
+      <div class="organization-tabs" id="organization-tabs"></div>
+    </section>
     <section class="panel" aria-label="Lista de tareas">
       <form class="task-form" id="task-form">
         <label class="visually-hidden" for="task-title">Título de la tarea</label>
@@ -40,5 +43,31 @@
     </section>
     <footer>Los cambios se guardan automáticamente en este equipo.</footer>
   </main>
+  <dialog id="organization-dialog" class="organization-dialog">
+    <form id="organization-form">
+      <h2>Nueva organización</h2>
+      <label for="organization-name">Nombre</label>
+      <input id="organization-name" maxlength="40" placeholder="Ej. FarmTime" required>
+      <label for="organization-color">Color del borde y texto</label>
+      <input id="organization-color" type="color" value="#4568e8">
+      <p id="organization-error" class="status" role="status"></p>
+      <div class="dialog-actions">
+        <button type="button" class="button button-muted" id="cancel-organization">Cancelar</button>
+        <button type="submit" class="button button-primary">Crear</button>
+      </div>
+    </form>
+  </dialog>
+  <dialog id="move-dialog" class="organization-dialog">
+    <form id="move-form">
+      <h2>Mover tarea</h2>
+      <label for="move-organization">Organización de destino</label>
+      <select id="move-organization"></select>
+      <p id="move-error" class="status" role="status"></p>
+      <div class="dialog-actions">
+        <button type="button" class="button button-muted" id="cancel-move">Cancelar</button>
+        <button type="submit" class="button button-primary">Mover</button>
+      </div>
+    </form>
+  </dialog>
 </body>
 </html>

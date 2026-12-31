@@ -6,3 +6,4 @@ class Task:
     title:str
     description:str = ""
     done:bool = False
+    organization: str = ""

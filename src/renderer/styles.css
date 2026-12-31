@@ -66,6 +66,128 @@ h1 {
 	box-shadow: 0 12px 36px #2026380a;
 }
 
+.organizations {
+	margin: -8px 0 20px;
+}
+
+.organization-tabs {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 8px;
+}
+
+.organization-tab {
+	border: 1px solid var(--org-color, #727b8d);
+	border-radius: 999px;
+	background: #fff;
+	color: var(--org-color, #596276);
+	padding: 8px 14px;
+	font: inherit;
+	font-size: 13px;
+	font-weight: 600;
+	cursor: pointer;
+}
+
+.organization-tab[aria-pressed="true"] {
+	background: var(--org-color, #4568e8);
+	color: var(--org-ink, #fff);
+}
+
+.organization-tab-group {
+	display: inline-flex;
+	align-items: stretch;
+}
+
+.organization-tab-group .organization-tab {
+	border-radius: 999px 0 0 999px;
+}
+
+.organization-remove {
+	border: 1px solid var(--org-color);
+	border-left: 1px solid var(--org-ink);
+	border-radius: 0 999px 999px 0;
+	background: var(--org-color);
+	color: var(--org-ink);
+	padding: 0 10px;
+	font: inherit;
+	font-size: 18px;
+	line-height: 1;
+	cursor: pointer;
+}
+
+.organization-remove:hover {
+	filter: brightness(0.9);
+}
+
+.organization-remove:focus-visible,
+.organization-tab:focus-visible {
+	outline: 2px solid #4568e8;
+	outline-offset: 2px;
+}
+
+.organization-tab:not([aria-pressed="true"]):hover {
+	background: #e9edf5;
+}
+
+.organization-tab.drop-target {
+	outline: 3px solid var(--org-color, #4568e8);
+	outline-offset: 3px;
+}
+
+.organization-dialog {
+	width: min(380px, calc(100% - 32px));
+	border: 1px solid #dce1e9;
+	border-radius: 16px;
+	padding: 22px;
+	color: #202638;
+	background: #fff;
+}
+
+.organization-dialog::backdrop {
+	background: #20263855;
+}
+
+.organization-dialog form {
+	display: flex;
+	flex-direction: column;
+	gap: 10px;
+}
+
+.organization-dialog h2 {
+	margin: 0 0 4px;
+}
+
+.organization-dialog input[type="color"] {
+	width: 52px;
+	height: 36px;
+	padding: 3px;
+}
+
+.organization-dialog select {
+	width: 100%;
+	padding: 10px 12px;
+	border: 1px solid #dce1e9;
+	border-radius: 9px;
+	background: #fff;
+	color: #202638;
+	font: inherit;
+}
+
+.dialog-actions {
+	display: flex;
+	justify-content: flex-end;
+	gap: 8px;
+}
+
+.organization-badge {
+	align-self: flex-start;
+	border: 1px solid var(--org-color, #727b8d);
+	border-radius: 999px;
+	padding: 2px 8px;
+	color: var(--org-color, #596276);
+	font-size: 11px;
+}
+
 .task-form {
 	display: flex;
 	flex-wrap: wrap;
@@ -173,10 +295,63 @@ textarea {
 	gap: 11px;
 	padding: 13px 2px;
 	border-bottom: 1px solid #eef0f4;
+	border-radius: 8px;
+	transition: transform 150ms ease, box-shadow 150ms ease, opacity 150ms ease;
 }
 
 .task-row:last-child {
 	border-bottom: 0;
+}
+
+.task-drag-handle {
+	flex: 0 0 auto;
+	border: 0;
+	border-radius: 6px;
+	padding: 4px 2px;
+	background: transparent;
+	color: #929caf;
+	font: inherit;
+	font-size: 20px;
+	cursor: grab;
+}
+
+.task-drag-handle:active {
+	cursor: grabbing;
+}
+
+.task-drag-handle:focus-visible {
+	outline: 2px solid #4568e8;
+}
+
+.task-row.dragging {
+	opacity: 0.45;
+}
+
+.task-row.drag-lifted {
+	position: relative;
+	z-index: 1;
+	background: #fff;
+	transform: translateY(-3px) scale(1.01);
+	box-shadow: 0 8px 20px #20263830;
+	cursor: grabbing;
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.task-row {
+		transition: none;
+	}
+
+	.task-row.drag-lifted {
+		transform: none;
+	}
+}
+
+.task-row.drop-before {
+	box-shadow: inset 0 3px #4568e8;
+}
+
+.task-row.drop-after {
+	box-shadow: inset 0 -3px #4568e8;
 }
 
 .task-check {
