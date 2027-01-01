@@ -1,6 +1,9 @@
+import { formatDate } from './utils/timeFormat.js';
+
 const form = document.querySelector('#task-form');
 const titleInput = document.querySelector('#task-title');
 const descriptionInput = document.querySelector('#task-description');
+const organizationSelector = document.querySelector('#task-organization-selector');
 const list = document.querySelector('#task-list');
 const count = document.querySelector('#count');
 const status = document.querySelector('#status');
@@ -98,6 +101,18 @@ function contrastingText(hex) {
   return luminance > 0.179 ? '#172033' : '#ffffff';
 }
 
+function populateOrganizationSelector(){
+  organizationSelector.replaceChildren();
+
+  const placeholder = new Option('Elige una organización', '', true, true);
+  placeholder.disabled = true;
+  organizationSelector.append(placeholder);
+
+  for (const org of organizations) {
+      organizationSelector.append(new Option(org.name, org.name));
+  }
+}
+
 function renderOrganizations() {
   tabs.replaceChildren();
   function addTab(label, name, color) {
@@ -149,6 +164,8 @@ function renderOrganizations() {
     } else {
       tabs.append(tab);
     }
+    populateOrganizationSelector();
+    organizationSelector.value = activeOrganization;
   }
   addTab('Todas', '', null);
   for (const organization of organizations) {
@@ -303,19 +320,30 @@ function render() {
     title.className = 'task-title';
     title.textContent = task.title;
 
-    const description = document.createElement('span');
-    description.className = 'task-description'
-    description.textContent = task.description || '';
+    const titleLine = document.createElement('div');
+    titleLine.className = 'task-title-line';
+    titleLine.append(title);
 
-    content.append(title, description)
     const organization = organizations.find(org => org.name === task.organization);
-    if (!activeOrganization && organization) {
+    if (organization) {
       const badge = document.createElement('span');
       badge.className = 'organization-badge';
       badge.textContent = organization.name;
       badge.style.setProperty('--org-color', organization.color);
-      content.append(badge);
+      titleLine.append(badge);
     }
+
+    const date = document.createElement('span');
+    date.className = 'task-date';
+    date.textContent = task.created_at ? formatDate(task.created_at) : '';
+    titleLine.append(date);
+
+    const description = document.createElement('span');
+    description.className = 'task-description'
+    description.textContent = task.description || '';
+
+    content.append(titleLine, description);
+
 
     const actions = document.createElement('div');
     actions.className = 'task-actions';
@@ -393,12 +421,13 @@ form.addEventListener('submit', async event => {
   const title = titleInput.value.trim();
   const description = descriptionInput.value.trim();
   if (!title) return;
-  const organization = activeOrganization;
+  const organization = organizationSelector.value || activeOrganization;
   try { tasks = await window.tasksAPI.add(title, description, organization);
     titleInput.value = ''; 
     descriptionInput.value = '';
     setStatus(); render();
-    titleInput.focus(); 
+    titleInput.focus();
+    organizationSelector.selectedIndex = 0;
   }
   catch (error) { setStatus(error.message); }
 });

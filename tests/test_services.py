@@ -1,6 +1,7 @@
 """Tests for task operations, organizations and JSON persistence."""
 import io
 import json
+from datetime import datetime
 from unittest.mock import patch
 
 from _support import TemporaryStorageTestCase
@@ -18,7 +19,9 @@ class TaskServiceTests(TemporaryStorageTestCase):
         services.add_organization("FarmTime", "#4568e8")
         services.add_task("  Review  ", "  Notes  ", "FarmTime")
         tasks = services.add_task("Second", "")
-        self.assertEqual(tasks[0], {
+        first = dict(tasks[0])
+        self.assertIsNotNone(datetime.fromisoformat(first.pop("created_at")).utcoffset())
+        self.assertEqual(first, {
             "id": 1, "title": "Review", "description": "Notes", "done": False,
             "organization": "FarmTime",
         })
@@ -42,7 +45,10 @@ class TaskServiceTests(TemporaryStorageTestCase):
             "title": " Updated ", "description": "", "done": True,
             "organization": "GEOME",
         })
-        self.assertEqual(tasks[0], {
+        updated = dict(tasks[0])
+        self.assertIn("created_at", updated)
+        updated.pop("created_at")
+        self.assertEqual(updated, {
             "id": 1, "title": "Updated", "description": "", "done": True,
             "organization": "GEOME",
         })

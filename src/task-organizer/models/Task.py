@@ -1,4 +1,7 @@
-from dataclasses import dataclass
+from dataclasses import dataclass, field
+
+from utils.time_utils import local_timestamp
+
 
 @dataclass
 class Task:
@@ -7,3 +10,4 @@ class Task:
     description:str = ""
     done:bool = False
     organization: str = ""
+    created_at: str = field(default_factory=local_timestamp)
