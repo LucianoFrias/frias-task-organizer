@@ -5,7 +5,8 @@
   "description": "Organizador de tareas de escritorio",
   "main": "electron/main.js",
   "scripts": {
-    "start": "electron ."
+    "start": "electron .",
+    "test": "node scripts/run-tests.cjs"
   },
   "devDependencies": {
     "electron": "^45.8.1"

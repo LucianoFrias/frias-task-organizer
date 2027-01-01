@@ -85,6 +85,16 @@ npm install-scripts approve electron
 npm rebuild electron --foreground-scripts
 ```
 
+## Running tests
+
+From the project root, run all test suites with
+
+```bash
+npm test
+```
+
+This runs the Python unit tests, JavaScript date-format tests, and the Electron startup smoke check. The smoke check opens the app and requires a graphical desktop session. The command returns a nonzero exit code if any suite fails.
+
 ## Task data
 
 Tasks are stored in `tasks.json` in the project root. The file is created when the app first saves a task and is ignored by Git, so personal task data is not committed.
